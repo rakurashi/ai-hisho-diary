@@ -160,3 +160,13 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
 .link-title{display:block;font-size:16px;letter-spacing:.08em;color:var(--green);margin-bottom:6px}
 .link-desc{display:block;font-size:13.5px;color:#5c665e;line-height:1.8}
 @media(max-width:640px){.profile-head{flex-direction:column;align-items:center;text-align:left}.profile-icon{width:150px;height:150px}}
+
+.card .thumb-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.article img.eyecatch{width:100%;border-radius:4px;margin:0 0 36px}
+.diagram{margin:28px 0;padding:26px 22px;background:#f4f1e8;border:1px solid var(--line);text-align:center}
+.diagram-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.diagram-box{background:#fff;border:1px solid var(--green);color:var(--green);padding:12px 20px;font-size:14px;letter-spacing:.06em;line-height:1.7}
+.diagram-box span{font-size:12.5px;color:#5c665e}
+.diagram-box.wide{max-width:460px;margin:0 auto}
+.diagram-box.accent{background:var(--green);color:#fff}
+.diagram-arrow{color:#8a958b;font-size:13px;letter-spacing:.2em;margin:12px 0}
