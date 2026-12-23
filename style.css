@@ -170,3 +170,7 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
 .diagram-box.wide{max-width:460px;margin:0 auto}
 .diagram-box.accent{background:var(--green);color:#fff}
 .diagram-arrow{color:#8a958b;font-size:13px;letter-spacing:.2em;margin:12px 0}
+html,body{overflow-x:clip}
+.article pre{white-space:pre-wrap;word-break:break-word;background:#f4f1e8;border:1px solid var(--line);padding:18px 20px;font-size:13.5px;line-height:1.8;overflow-x:auto}
+.article img{max-width:100%;height:auto}
+.article{overflow-wrap:break-word}
