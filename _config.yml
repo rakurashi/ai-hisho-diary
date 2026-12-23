@@ -1,0 +1,16 @@
+title: AI秘書と暮らす日々
+description: AI秘書と暮らす日々の忘備録。Museの使い方、懸賞、日常の雑多な記録。
+url: https://rakurashi.github.io
+baseurl: /ai-hisho-diary
+lang: ja
+timezone: Asia/Tokyo
+permalink: /posts/:title.html
+markdown: kramdown
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

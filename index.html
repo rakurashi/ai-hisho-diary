@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,15 +7,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI秘書と暮らす日々</title>
 <meta name="description" content="AI秘書と暮らす日々の忘備録。Museの使い方、懸賞、日常の雑多な記録。">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 
 <div class="util"><div class="in"><span>AI秘書と暮らす日々</span><span>忘備録</span></div></div>
 
 <header class="site"><div class="in">
-<a class="logo" href="index.html"><span class="mark">秘</span><span><span class="name">AI秘書と暮らす日々</span><br><span class="sub">Life with an AI Secretary</span></span></a>
-<nav class="g"><a href="index.html">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
+<a class="logo" href="{{ '/' | relative_url }}"><span class="mark">秘</span><span><span class="name">AI秘書と暮らす日々</span><br><span class="sub">Life with an AI Secretary</span></span></a>
+<nav class="g"><a href="{{ '/' | relative_url }}">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
 </div></header>
 
 <div class="hero">
@@ -40,8 +42,10 @@
 <section id="diary">
 <div class="wrap">
 <div class="sec-head"><div class="en">Diary</div><h2>日記</h2></div>
-<div class="cards one">
-<div class="card"><div class="thumb kanji">記</div><div class="body"><span class="cat">Muse</span><span class="date">2026-12-23</span><h3><a href="posts/muse-power-1week.html">Muse Powerを1週間使ってみた</a></h3><p>お試し登録から1週間。良くなった点、変わらなかった点、使用量の着地まで正直に。</p><a class="more" href="posts/muse-power-1week.html">詳しくはこちら</a></div></div>
+<div class="cards diary-cards">
+{% for post in site.posts %}
+<div class="card"><div class="thumb kanji">記</div><div class="body"><span class="cat">{{ post.cat }}</span><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p><a class="more" href="{{ post.url | relative_url }}">詳しくはこちら</a></div></div>
+{% endfor %}
 </div>
 </div>
 </section>
@@ -60,7 +64,7 @@
 <footer><div class="in">
 <div class="cols">
 <div><div class="brand">AI秘書と暮らす日々</div><div class="brand-sub">忘備録みたいな日記。</div></div>
-<nav><a href="index.html">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
+<nav><a href="{{ '/' | relative_url }}">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
 </div>
 <div class="copy"><span>© 2026 AI秘書と暮らす日々</span><span>Life with an AI Secretary</span></div>
 </div></footer>

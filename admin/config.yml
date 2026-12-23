@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: rakurashi/ai-hisho-diary
+  branch: main
+  auth_methods: [token]
+locale: ja
+site_url: https://rakurashi.github.io/ai-hisho-diary/
+media_folder: assets/images
+public_folder: /ai-hisho-diary/assets/images
+collections:
+  - name: posts
+    label: 日記
+    label_singular: 記事
+    folder: _posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}（{{date | date('YYYY-MM-DD')}}）"
+    fields:
+      - { label: タイトル, name: title, widget: string }
+      - { label: 日付, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
+      - label: カテゴリ
+        name: cat
+        widget: select
+        options: [Muse, 懸賞, 日常]
+        default: 日常
+      - { label: 一覧に出る説明, name: description, widget: text, required: false }
+      - { label: 本文, name: body, widget: markdown }
