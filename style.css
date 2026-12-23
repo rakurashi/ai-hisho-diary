@@ -111,3 +111,10 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
 .invite-pill b{font-family:Consolas,monospace;letter-spacing:.18em}
 .invite-pill:hover{background:var(--green);color:#fff;text-decoration:none}
 @media(max-width:860px){.invite-pill{font-size:11px;padding:6px 12px}}
+@media(max-width:640px){
+  .logo-mark{display:none}
+  .logo{gap:0}
+  .logo-text{font-size:15px;letter-spacing:.14em;white-space:nowrap}
+  .header-inner{gap:10px;padding:0 14px}
+  .invite-pill{font-size:11px;padding:6px 10px;gap:4px}
+}
