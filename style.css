@@ -174,3 +174,12 @@ html,body{overflow-x:clip}
 .article pre{white-space:pre-wrap;word-break:break-word;background:#f4f1e8;border:1px solid var(--line);padding:18px 20px;font-size:13.5px;line-height:1.8;overflow-x:auto}
 .article img{max-width:100%;height:auto}
 .article{overflow-wrap:break-word}
+
+.post-nav{display:flex;gap:16px;margin:64px 0 8px}
+.post-nav-item{flex:1;border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;background:#fff}
+.post-nav-item.next{text-align:right;align-items:flex-end}
+.post-nav-item.empty{border:none;background:none;padding:0}
+.post-nav-label{font-size:12px;letter-spacing:.18em;color:var(--green2)}
+.post-nav-title{font-family:"Shippori Mincho",serif;font-size:16px;line-height:1.6;color:var(--green)}
+a.post-nav-item:hover{border-color:var(--green)}
+@media(max-width:640px){.post-nav{flex-direction:column}.post-nav-item.empty{display:none}}
