@@ -105,12 +105,19 @@
   var el=document.getElementById('nixie');
   if(!el) return;
   var url='https://hitscounter.dev/api/hit?url=https%3A%2F%2Frakurashi.github.io%2Fai-hisho-diary%2F&label=&icon=&color=%231F4634&message=&style=flat&tz=Asia%2FTokyo';
+  function render(total){
+    var digits=('000000'+total).slice(-6).split('');
+    el.innerHTML=digits.map(function(d){return '<span>'+d+'</span>';}).join('');
+  }
+  var today=new Date().toDateString(), saved=null;
+  try{ saved=JSON.parse(localStorage.getItem('nixie-count')||'null'); }catch(e){}
+  if(saved && saved.day===today){ render(saved.total); return; }
   fetch(url).then(function(r){return r.text();}).then(function(svg){
     var m=svg.match(/(\d+)\s*\/\s*(\d+)/g);
     if(!m) throw new Error('no count');
     var total=m[m.length-1].split('/')[1].trim();
-    var digits=('000000'+total).slice(-6).split('');
-    el.innerHTML=digits.map(function(d){return '<span>'+d+'</span>';}).join('');
+    try{ localStorage.setItem('nixie-count',JSON.stringify({day:today,total:total})); }catch(e){}
+    render(total);
   }).catch(function(){
     el.innerHTML='<img src="'+url+'" alt="アクセスカウンター">';
   });
