@@ -104,7 +104,7 @@
 (function(){
   var el=document.getElementById('nixie');
   if(!el) return;
-  var url='https://hitscounter.dev/api/count/incr/badge.svg?url=https%3A%2F%2Frakurashi.github.io%2Fai-hisho-diary%2F&count_bg=%231F4634&title_bg=%23333333&title=visitors&edge_flat=true';
+  var url='https://hitscounter.dev/api/hit?url=https%3A%2F%2Frakurashi.github.io%2Fai-hisho-diary%2F&label=&icon=&color=%231F4634&message=&style=flat&tz=Asia%2FTokyo';
   fetch(url).then(function(r){return r.text();}).then(function(svg){
     var m=svg.match(/(\d+)\s*\/\s*(\d+)/g);
     if(!m) throw new Error('no count');
@@ -112,7 +112,7 @@
     var digits=('000000'+total).slice(-6).split('');
     el.innerHTML=digits.map(function(d){return '<span>'+d+'</span>';}).join('');
   }).catch(function(){
-    el.innerHTML='<img src="'+url.replace('/incr/','/keep/')+'" alt="アクセスカウンター">';
+    el.innerHTML='<img src="'+url+'" alt="アクセスカウンター">';
   });
 })();
 </script>
