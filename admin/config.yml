@@ -25,4 +25,5 @@ collections:
         options: [Muse, 懸賞, 日常]
         default: 日常
       - { label: 一覧に出る説明, name: description, widget: text, required: false }
+      - { label: 固定記事にする, name: pin, widget: boolean, default: false, required: false }
       - { label: 本文, name: body, widget: markdown }

@@ -46,8 +46,11 @@
 <div class="wrap">
 <div class="sec-head"><div class="en">Diary</div><h2>日記</h2></div>
 <div class="cards diary-cards">
-{% for post in site.posts %}
-<div class="card"><div class="body"><span class="cat">{{ post.cat }}</span><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p><a class="more" href="{{ post.url | relative_url }}">詳しくはこちら</a></div></div>
+{% assign pinned = site.posts | where: "pin", true %}
+{% assign others = site.posts | where_exp: "post", "post.pin != true" %}
+{% assign ordered = pinned | concat: others %}
+{% for post in ordered %}
+<div class="card"><div class="body">{% if post.pin %}<span class="pin-badge">固定</span>{% endif %}<span class="cat">{{ post.cat }}</span><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p><a class="more" href="{{ post.url | relative_url }}">詳しくはこちら</a></div></div>
 {% endfor %}
 </div>
 </div>
