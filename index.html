@@ -73,7 +73,7 @@
 <div><div class="brand">AI秘書と暮らす日々</div><div class="brand-sub">忘備録みたいな日記。</div></div>
 <nav><a href="{{ '/' | relative_url }}">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
 </div>
-<div class="counter">あなたは <img src="https://hitscounter.dev/api/count/incr/badge.svg?url=https%3A%2F%2Frakurashi.github.io%2Fai-hisho-diary%2F&count_bg=%231F4634&title_bg=%23333333&title=visitors&edge_flat=true" alt="アクセスカウンター"> 人目のお客様です</div>
+<div class="counter">あなたは <span class="nixie" id="nixie"><span>-</span><span>-</span><span>-</span><span>-</span><span>-</span><span>-</span></span> 人目のお客様です</div>
 <div class="copy"><span>© 2026 AI秘書と暮らす日々</span><span>Life with an AI Secretary</span></div>
 </div></footer>
 
@@ -97,6 +97,23 @@
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   update();
+})();
+</script>
+<script>
+/* access counter: fetch count, render as nixie tubes */
+(function(){
+  var el=document.getElementById('nixie');
+  if(!el) return;
+  var url='https://hitscounter.dev/api/count/incr/badge.svg?url=https%3A%2F%2Frakurashi.github.io%2Fai-hisho-diary%2F&count_bg=%231F4634&title_bg=%23333333&title=visitors&edge_flat=true';
+  fetch(url).then(function(r){return r.text();}).then(function(svg){
+    var m=svg.match(/(\d+)\s*\/\s*(\d+)/g);
+    if(!m) throw new Error('no count');
+    var total=m[m.length-1].split('/')[1].trim();
+    var digits=('000000'+total).slice(-6).split('');
+    el.innerHTML=digits.map(function(d){return '<span>'+d+'</span>';}).join('');
+  }).catch(function(){
+    el.innerHTML='<img src="'+url.replace('/incr/','/keep/')+'" alt="アクセスカウンター">';
+  });
 })();
 </script>
 </body>
