@@ -150,3 +150,13 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
 @media(max-width:640px){
   .counter{display:flex;flex-direction:column;align-items:center;gap:10px}
 }
+
+.profile-head{display:flex;gap:36px;align-items:flex-start;margin-bottom:12px}
+.profile-icon{width:180px;height:180px;object-fit:cover;border-radius:50%;border:1px solid var(--line);flex:none;background:#fff}
+.profile-name{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;letter-spacing:.24em;color:var(--green);margin-bottom:14px}
+.link-list{display:grid;gap:16px;margin-top:20px}
+.link-card{display:block;border:1px solid var(--line);background:#fff;padding:20px 24px;transition:border-color .2s,box-shadow .2s}
+.link-card:hover{border-color:var(--green);box-shadow:0 8px 24px rgba(31,70,52,.08);text-decoration:none}
+.link-title{display:block;font-size:16px;letter-spacing:.08em;color:var(--green);margin-bottom:6px}
+.link-desc{display:block;font-size:13.5px;color:#5c665e;line-height:1.8}
+@media(max-width:640px){.profile-head{flex-direction:column;align-items:center;text-align:left}.profile-icon{width:150px;height:150px}}
