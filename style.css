@@ -118,7 +118,11 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
 }
 
 .menu-toggle{display:none}
-.menu-btn{display:none;cursor:pointer;font-size:22px;color:var(--green);padding:6px 4px;line-height:1}
+.menu-btn{display:none;cursor:pointer;padding:8px 4px;line-height:0}
+.menu-btn span{display:block;width:24px;height:2px;background:var(--green);margin:5px 0;transition:transform .3s,opacity .3s}
+.menu-toggle:checked+.menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle:checked+.menu-btn span:nth-child(2){opacity:0}
+.menu-toggle:checked+.menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:640px){
   .menu-btn{display:block}
   nav.g{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:4px 24px 14px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(31,70,52,.08)}
