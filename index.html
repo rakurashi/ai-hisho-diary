@@ -19,7 +19,7 @@
 <header class="site"><div class="in">
 <a class="logo" href="{{ '/' | relative_url }}"><span><span class="name">AI秘書と暮らす日々</span><br><span class="sub">Life with an AI Secretary</span></span></a>
 <input type="checkbox" id="menu-toggle" class="menu-toggle"><label for="menu-toggle" class="menu-btn" aria-label="メニュー"><span></span><span></span><span></span></label><nav class="g"><a href="{{ '/' | relative_url }}">トップ</a><a href="#diary">日記</a><a href="#about">このサイトについて</a></nav>
-<a class="invite-pill" href="{{ '/posts/ai-secretary-invite.html' | relative_url }}">🎁 Muse招待コード <b>2JMDMG</b></a>
+<a class="invite-pill" href="{{ '/posts/ai-secretary-invite.html' | relative_url }}">🎁 <span class="pill-label">Muse招待コード</span> <b>2JMDMG</b></a>
 </div></header>
 
 <div class="hero">
@@ -76,5 +76,27 @@
 <div class="copy"><span>© 2026 AI秘書と暮らす日々</span><span>Life with an AI Secretary</span></div>
 </div></footer>
 
+<script>
+/* hero parallax: photo drifts slower than scroll, copy fades up */
+(function(){
+  var hero=document.querySelector('.hero');
+  if(!hero) return;
+  var copy=hero.querySelector('.in'), ticking=false;
+  function update(){
+    ticking=false;
+    var h=hero.offsetHeight||1, y=window.scrollY||window.pageYOffset||0,
+        p=Math.min(Math.max(y/h,0),1);
+    hero.style.backgroundPosition='center calc(50% + '+(p*110)+'px)';
+    if(copy){
+      copy.style.transform='translateY('+(-p*90)+'px)';
+      copy.style.opacity=Math.max(1-p*1.5,0);
+    }
+  }
+  function onScroll(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
+</script>
 </body>
 </html>

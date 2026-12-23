@@ -130,3 +130,10 @@ main.article blockquote{border-left:3px solid var(--line);margin:1.6em 0;padding
   nav.g a{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
   nav.g a:last-child{border-bottom:none}
 }
+
+@media(max-width:640px){
+  .menu-btn{order:3}
+  .invite-pill{order:2}
+  .pill-label{display:none}
+  .logo .name{font-size:14px;letter-spacing:.1em}
+}
