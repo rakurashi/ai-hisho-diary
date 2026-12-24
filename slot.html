@@ -120,7 +120,7 @@ btn.addEventListener('click',function(){
       if(cherries===2)pay=20;else if(cherries===1)pay=5;
     }
     if(pay>0){credit+=pay;payEl.textContent=pay;
-      msg.textContent=pay>=777?'777！大当たり！':pay>=100?'当たり！ +'+pay:'+'+pay;winFx(pay);
+      msg.textContent=pay>=777?'777！大当たり！':pay>=50?'当たり！ +'+pay:'🍒 +'+pay;if(pay>=50)winFx(pay);
       [523,659,784,1046,1318,1568].forEach(function(f,i){setTimeout(function(){beep(f,.25)},i*130)});
     }else msg.textContent='はずれ';
     creditEl.textContent=credit;
