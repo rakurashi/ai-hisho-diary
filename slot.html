@@ -7,6 +7,7 @@ description: AI秘書ドージのスロットマシン。777を揃えよう。�
 
 <p>リアル寄りスロット。1回10クレジット、初期1000クレジット。777が揃えば777クレジット。実際のお金は一切かかりません。</p>
 
+<div class="rainbow-flash" id="flash"></div><div class="win-banner" id="banner"></div>
 <div class="slot-box">
 <div class="slot-hud"><span>クレジット <b id="credit">1000</b></span><span>払い出し <b id="payout">0</b></span></div>
 <div class="slot-machine">
@@ -35,6 +36,18 @@ description: AI秘書ドージのスロットマシン。777を揃えよう。�
 #spin{margin-top:20px}
 .slot-msg{font-family:"Shippori Mincho",serif;font-size:19px;color:var(--green);min-height:1.6em}
 .slot-table{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;max-width:420px;margin:18px auto 0;font-size:14px;color:#5c665e;text-align:left}
+
+@keyframes rainbow{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+@keyframes flashbg{0%,100%{opacity:0}50%{opacity:.55}}
+.slot-machine.win{animation:rainbow .7s linear infinite;border-color:#ff0;box-shadow:0 0 42px 10px rgba(255,215,0,.75),inset 0 0 40px rgba(0,0,0,.7)}
+.slot-machine.bigwin{animation:rainbow .35s linear infinite}
+.rainbow-flash{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0;background:linear-gradient(45deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);background-size:300% 300%}
+.rainbow-flash.on{animation:flashbg .5s ease-in-out 6,rainbow 1.2s linear infinite}
+.win-banner{position:fixed;left:0;right:0;top:38%;z-index:61;text-align:center;font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(38px,10vw,72px);letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #f0f,0 4px 0 #d9a441,0 8px 24px rgba(0,0,0,.6);pointer-events:none;opacity:0;transform:scale(.6)}
+.win-banner.on{animation:bannerpop 3s ease forwards,rainbow .6s linear infinite}
+@keyframes bannerpop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.12)}22%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:scale(1.05)}}
+.confetti{position:fixed;top:-24px;z-index:62;pointer-events:none;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style>
 
 <script>
@@ -63,6 +76,27 @@ function beep(freq,dur){
   g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);
   o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur);}catch(e){}
 }
+
+function winFx(pay){
+  var machine=document.querySelector('.slot-machine'),flash=document.getElementById('flash'),banner=document.getElementById('banner');
+  var big=pay>=300;
+  machine.classList.add('win');if(big)machine.classList.add('bigwin');
+  flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');
+  banner.textContent=pay>=777?'🎉 777 大当たり 🎉':big?'大当たり！':'当たり！';
+  banner.classList.remove('on');void banner.offsetWidth;banner.classList.add('on');
+  var emojis=['🪙','🦀','🐕','🎁','✨','🌈'];
+  var n=big?90:40;
+  for(var i=0;i<n;i++){
+    var c=document.createElement('div');c.className='confetti';
+    c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left=Math.random()*100+'vw';
+    c.style.animationDuration=(1.6+Math.random()*1.8)+'s';
+    c.style.animationDelay=(Math.random()*.7)+'s';
+    document.body.appendChild(c);
+    setTimeout(function(el){return function(){el.remove()}}(c),4500);
+  }
+  setTimeout(function(){machine.classList.remove('win','bigwin')},big?4200:3000);
+}
 btn.addEventListener('click',function(){
   if(spinning)return;
   if(credit<10){credit=1000;msg.textContent='クレジット補充した。1000から再開。';creditEl.textContent=credit;return}
@@ -86,8 +120,8 @@ btn.addEventListener('click',function(){
       if(cherries===2)pay=20;else if(cherries===1)pay=5;
     }
     if(pay>0){credit+=pay;payEl.textContent=pay;
-      msg.textContent=pay>=777?'777！大当たり！':pay>=100?'当たり！ +'+pay:'+'+pay;
-      [523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,.25)},i*130)});
+      msg.textContent=pay>=777?'777！大当たり！':pay>=100?'当たり！ +'+pay:'+'+pay;winFx(pay);
+      [523,659,784,1046,1318,1568].forEach(function(f,i){setTimeout(function(){beep(f,.25)},i*130)});
     }else msg.textContent='はずれ';
     creditEl.textContent=credit;
   },1400+2*550+150);
