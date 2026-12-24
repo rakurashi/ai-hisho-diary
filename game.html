@@ -1,0 +1,82 @@
+---
+layout: page
+title: ドージの小銭集め
+permalink: /game.html
+description: AI秘書ドージと一緒に小銭を集めるミニゲーム。777円を目指そう。
+---
+
+<p>アフィリエイトの報酬777円にちなんだミニゲーム。落ちてくる小銭を、ドージを左右に動かしてキャッチしよう。30秒でいくら集められる？</p>
+
+<div class="game-box">
+<div class="game-hud"><span>スコア <b id="score">0</b> 円</span><span>残り <b id="time">30</b> 秒</span></div>
+<canvas id="game" width="640" height="420"></canvas>
+<button id="start" class="btn">スタート</button>
+<p id="result" class="game-result"></p>
+</div>
+
+<style>
+.game-box{max-width:640px;margin:32px auto;text-align:center}
+.game-hud{display:flex;justify-content:space-between;font-size:15px;letter-spacing:.1em;color:var(--green);margin-bottom:12px}
+#game{width:100%;height:auto;background:linear-gradient(#eef3ec,#f7f3e8);border:1px solid var(--line);border-radius:4px;touch-action:none}
+.game-result{font-family:"Shippori Mincho",serif;font-size:18px;color:var(--green);min-height:1.6em}
+</style>
+
+<script>
+(function(){
+var c=document.getElementById('game'),x=c.getContext('2d');
+var scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),res=document.getElementById('result'),btn=document.getElementById('start');
+var dog={x:320,w:90},coins=[],score=0,time=30,playing=false,last=0,spawn=0;
+function drawDog(){
+  x.font='64px serif';x.textAlign='center';
+  x.fillText('🐕',dog.x,400);
+  x.fillStyle='#1f4634';x.fillRect(dog.x-45,402,90,8);
+}
+function draw(){
+  x.clearRect(0,0,640,420);
+  coins.forEach(function(o){
+    x.beginPath();x.arc(o.x,o.y,o.r,0,7);
+    x.fillStyle=o.v>=100?'#d9a441':'#c8b06a';x.fill();
+    x.strokeStyle='#a8842f';x.stroke();
+    x.fillStyle='#5c4a12';x.font='bold 13px sans-serif';x.textAlign='center';
+    x.fillText(o.v,o.x,o.y+4);
+  });
+  drawDog();
+}
+function loop(t){
+  if(!playing)return;
+  var dt=Math.min(50,t-last);last=t;
+  spawn-=dt;
+  if(spawn<=0){spawn=420+Math.random()*380;
+    var vals=[1,5,10,50,100,500];
+    var v=vals[Math.floor(Math.random()*vals.length)];
+    coins.push({x:30+Math.random()*580,y:-20,r:v>=100?20:16,v:v,s:2.2+Math.random()*2.2});
+  }
+  coins=coins.filter(function(o){
+    o.y+=o.s*dt/16;
+    if(o.y>385&&o.y<415&&Math.abs(o.x-dog.x)<55){score+=o.v;scoreEl.textContent=score;return false;}
+    return o.y<440;
+  });
+  draw();
+  requestAnimationFrame(loop);
+}
+function move(clientX){
+  var r=c.getBoundingClientRect();
+  dog.x=Math.max(45,Math.min(595,(clientX-r.left)/r.width*640));
+  if(!playing)draw();
+}
+c.addEventListener('mousemove',function(e){move(e.clientX)});
+c.addEventListener('touchmove',function(e){e.preventDefault();move(e.touches[0].clientX)},{passive:false});
+btn.addEventListener('click',function(){
+  score=0;time=30;coins=[];playing=true;last=performance.now();
+  scoreEl.textContent=0;timeEl.textContent=30;res.textContent='';btn.disabled=true;btn.textContent='プレイ中…';
+  requestAnimationFrame(loop);
+  var iv=setInterval(function(){
+    time--;timeEl.textContent=time;
+    if(time<=0){clearInterval(iv);playing=false;btn.disabled=false;btn.textContent='もう一度';
+      res.textContent=score>=777?'777円達成！本物の報酬を超えた。':score+'円。777円まであと'+(777-score)+'円。';
+      draw();}
+  },1000);
+});
+draw();
+})();
+</script>
